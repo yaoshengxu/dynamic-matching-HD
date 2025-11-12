@@ -1,0 +1,104 @@
+{
+    "eqn_config": {
+        "_comment": "RBM Discount",
+        "eqn_name": "matchingControl",
+        "total_time_critic": 0.1,
+        "num_time_interval_critic": 64,
+        "discount": 0.01,
+        "mu": [
+            0.1,
+            0.1,
+            -0.01,
+            -0.01
+        ],
+        "rho": 0.0,
+        "z0": 0.0,
+        "n": 100,
+        "b": 0.5,
+        "gamma": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+        ],
+        "a": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "h": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "v": [
+            4.0,
+            0.2,
+            2.0,
+            2.0
+        ],
+        "arrivalRate": [
+            0.5,
+            1,
+            1,
+            0.5
+        ],
+        "dim": 4,
+        "R_matrix": [
+            [
+                0,
+                1,
+                1,
+                0
+            ],
+            [
+                1,
+                0,
+                0,
+                1
+            ],
+            [
+                1,
+                0,
+                1,
+                0
+            ],
+            [
+                0,
+                1,
+                0,
+                1
+            ]
+        ]
+    },
+    "net_config": {
+        "activation": "elu",
+        "num_hiddens_critic": [
+            100,
+            100,
+            100
+        ],
+        "lr_values_critic": [
+            0.001,
+            0.0001,
+            1e-05,
+            5e-06
+        ],
+        "lr_boundaries_critic": [
+            20000,
+            50000,
+            70000
+        ],
+        "num_iterations": 80000,
+        "batch_size": 256,
+        "logging_frequency": 200,
+        "dtype": "float64",
+        "transformation": "none"
+    },
+    "train_config": {
+        "pace": 10,
+        "control": 1
+    }
+}

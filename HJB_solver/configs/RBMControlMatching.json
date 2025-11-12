@@ -1438,7 +1438,7 @@
         "num_iterations": 80000,
         "batch_size": 256,
         "logging_frequency": 200,
-        "dtype": "float64",
+        "dtype": "float32",
         "transformation": "none"
     },
     "train_config": {
