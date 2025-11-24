@@ -256,7 +256,7 @@ class CriticModel(tf.keras.Model):
         num_sample = np.shape(dw)[0]
        
         y = 0
-        discount = self.discount   #broadcast to num_sample x 1
+        discount = 1.0   #broadcast to num_sample x 1
         
         dt = self.eqn_config['total_time_critic'] / self.eqn_config['num_time_interval_critic']
 
@@ -272,11 +272,9 @@ class CriticModel(tf.keras.Model):
                     temp_x = tf.convert_to_tensor(y_sample[:,:,t])
                     g.watch(temp_x)
                     grad_t = g.gradient(self.NN_value(temp_x, training, need_grad=False), temp_x)
-           
-
 
             # for control 
-            # w ~ F function in loss (57)
+            # w ~ F function in loss 
             if self.control:
                 if use_NN:
                     w, temp_neg_loss = self.bsde.w_tf(y_sample[:,:,t], grad_t, a_lowbound) # running cost

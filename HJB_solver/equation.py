@@ -100,7 +100,6 @@ class Equation(object):
         vBasic = self.vBasic
 
 
-
         for i in range(num_samples):
             zc = X_full[i,:]
             z = np.copy(zc)  
@@ -189,9 +188,7 @@ class matchingControl(Equation):
 
         w = w - tf.reduce_sum(max_zero_grad, 1, keepdims=True)  * self.b
         up_b_theta = np.array([min(self.b, np.sqrt(self.n) *self.x[i]) for i in range(self.dimActivity)])
-        # w = w - tf.reduce_sum(max_zero_grad * self.b, 1, keepdims=True) 
-        # up_b_theta = np.array([min(self.b[i], np.sqrt(self.n) *self.x[i]) for i in range(self.dimActivity)])
-        w = w - tf.reduce_sum(min_zero_grad, 1, keepdims=True) * up_b_theta
+        w = w + tf.reduce_sum(min_zero_grad * up_b_theta, 1, keepdims=True) 
           
         return w,  0
 
